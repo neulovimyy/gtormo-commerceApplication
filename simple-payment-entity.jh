@@ -1,0 +1,149 @@
+entity Audit{
+	createdBy String 
+    createDateTime DateTime
+    lastModifiedBy String
+}
+
+entity Customer {
+	id Long 
+    uuid String
+    email String 
+    firstName String
+    lastName String
+}
+
+entity Order {
+	id Long
+    orderNumber Long
+    customerId Long
+    status OrderEventStatus
+    version Long
+}
+
+relationship OneToMany {
+	Customer to Order{customerId}
+    Order to OrderItem{orderId}
+}
+
+entity OrderItem {
+	id Long
+    orderId Long
+    productId Long
+    sku String
+    productName String
+    quantity Double
+    unitPrice Double
+    subTotal Double
+}
+
+entity OrderEvent {
+	id Long
+    orderId Long
+    status OrderEventStatus
+    createdAt DateTime
+    createdBy String
+    lastModifiedAt DateTime
+    lastModifiedBy String
+}
+
+entity Product {
+	id Long
+    sku String
+    name String
+    description String
+    price Double
+    status InventoryStatus
+}
+
+entity Stock {
+	id Long
+    productId Long
+  	reservedQuantity Long
+    updatedAt Long
+    version Long
+}
+
+relationship OneToOne {
+	Product to Stock{productId}
+}
+
+relationship OneToMany {
+	Order to StockReservation{orderId}
+    Order to OrderEvent{orderId}
+}
+
+entity StockReservation {
+	id Long
+    orderId Long
+    productId Long
+    quantity Long
+    status StockReservationStatus
+    expireAt DateTime
+    createdAt DateTime
+}
+
+entity Payment {
+	id Long
+    orderId Long
+    transactionId Long
+    amount Long
+    status PaymentStatus
+    paymentMethod PaymentMethod
+}
+
+entity PaymentAttempt {
+	id Long
+    paymentId Long
+    attemptNumber Long
+    status PaymentStatus
+    errorMessage String
+    createdAt DateTime
+}
+
+entity AuditEvent {
+	id Long
+    action String
+    errorMessage String
+    description String
+    createdBy String
+    createdAt DateTime
+}
+
+entity SalesReport {
+	id Long
+    reportDate DateTime
+    totalOrders Long
+    totalRevenue Double
+    generatedAt DateTime
+    createdBy String
+}
+
+enum OrderStatus {
+	CREATED, CANCELLED, REJECTED
+}
+
+enum OrderEventStatus {
+	CREATED, VALIDATING, WAITING_INVENTORY, WAITING_PAYMENT, PAID, 
+    FULFILLING, COMPLETED, FAILED, CANCELLED
+}
+
+enum InventoryStatus {
+	ACTIVE, INACTIVE, DISCONTINUED
+}
+
+enum StockReservationStatus {
+	RESERVED, RELEASED, CONFIRMED, EXPIRED
+}
+
+enum PaymentStatus {
+	PENDING, PROCESSING, SUCCESS, FAILED, REFUNDED
+}
+
+enum PaymentMethod {
+	GCASH, DEBIT, CREDIT, MOBILE_APP
+}
+
+paginate Order, Customer, Product, Payment, AuditEvent, Stock, OrderEvent with pagination
+service all with serviceImpl 
+
+
