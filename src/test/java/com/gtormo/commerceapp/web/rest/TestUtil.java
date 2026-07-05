@@ -102,15 +102,23 @@ public final class TestUtil {
         }
 
         private static BigDecimal asDecimal(Number item) {
-            return switch (item) {
-                case null -> null;
-                case BigDecimal bigDecimal -> bigDecimal;
-                case Long l -> BigDecimal.valueOf(l);
-                case Integer i -> BigDecimal.valueOf(i);
-                case Double v -> BigDecimal.valueOf(v);
-                case Float v -> BigDecimal.valueOf(v);
-                default -> BigDecimal.valueOf(item.doubleValue());
-            };
+            BigDecimal output = null;
+
+            if (item instanceof BigDecimal) {
+                output = (BigDecimal) item;
+            } else if (item instanceof Long) {
+                output = BigDecimal.valueOf((Long) item);
+            } else if (item instanceof Integer) {
+                output = BigDecimal.valueOf((Integer) item);
+            } else if (item instanceof Double) {
+                output = BigDecimal.valueOf((Double) item);
+            } else if (item instanceof Float) {
+                output = BigDecimal.valueOf((Float) item);
+            } else if (item != null) {
+                output = BigDecimal.valueOf(item.doubleValue());
+            }
+
+            return output;
         }
     }
 

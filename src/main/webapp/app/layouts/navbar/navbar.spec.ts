@@ -10,7 +10,6 @@ import { Account } from 'app/core/auth/account.model';
 import { AccountService } from 'app/core/auth/account.service';
 import { ProfileInfo } from 'app/layouts/profiles/profile-info.model';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
-import { LoginService } from 'app/login/login.service';
 
 import Navbar from './navbar';
 
@@ -39,7 +38,6 @@ describe('Navbar Component', () => {
           useValue: {},
         },
         provideHttpClientTesting(),
-        LoginService,
       ],
     });
   });

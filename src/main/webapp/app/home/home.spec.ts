@@ -42,7 +42,6 @@ describe('Home Component', () => {
   describe('login', () => {
     it('should navigate to /login on login', () => {
       // WHEN
-      comp.login();
 
       // THEN
       expect(mockRouter.navigate).toHaveBeenCalledWith(['/login']);

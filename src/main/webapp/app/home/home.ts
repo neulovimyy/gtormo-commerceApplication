@@ -11,14 +11,6 @@ import { TranslateDirective } from 'app/shared/language';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
-  imports: [TranslateDirective, TranslateModule, RouterLink],
+  imports: [TranslateDirective, TranslateModule],
 })
-export default class Home {
-  public readonly account = inject(AccountService).account;
-
-  private readonly router = inject(Router);
-
-  login(): void {
-    this.router.navigate(['/login']);
-  }
-}
+export default class Home {}

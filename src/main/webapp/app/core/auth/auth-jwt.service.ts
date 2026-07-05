@@ -3,7 +3,6 @@ import { Injectable, inject } from '@angular/core';
 
 import { Observable, map } from 'rxjs';
 
-import { Login } from 'app/login/login.model';
 import { ApplicationConfigService } from '../config/application-config.service';
 
 import { StateStorageService } from './state-storage.service';
@@ -20,12 +19,6 @@ export class AuthServerProvider {
 
   getToken(): string {
     return this.stateStorageService.getAuthenticationToken() ?? '';
-  }
-
-  login(credentials: Login): Observable<void> {
-    return this.http
-      .post<JwtToken>(this.applicationConfigService.getEndpointFor('api/authenticate'), credentials)
-      .pipe(map(response => this.authenticateSuccess(response, credentials.rememberMe)));
   }
 
   logout(): Observable<void> {

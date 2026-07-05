@@ -26,8 +26,5 @@ export default class PageRibbon implements OnInit {
   private readonly injector = inject(Injector);
   private readonly profileService = inject(ProfileService);
 
-  ngOnInit(): void {
-    const ribbonEnv$: Observable<string | undefined> = this.profileService.getProfileInfo().pipe(map(profileInfo => profileInfo.ribbonEnv));
-    this.ribbonEnvSignal = toSignal(ribbonEnv$, { injector: this.injector });
-  }
+  ngOnInit(): void {}
 }

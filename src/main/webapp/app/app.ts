@@ -13,22 +13,9 @@ import { TrackerService } from './core/tracker/tracker.service';
 import Main from './layouts/main/main';
 
 @Component({
-  selector: 'jhi-app',
+  selector: 'gvt-app',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: '<jhi-main />',
+  template: '<gvt-main />',
   imports: [Main],
 })
-export default class App {
-  private readonly applicationConfigService = inject(ApplicationConfigService);
-  private readonly iconLibrary = inject(FaIconLibrary);
-  private readonly trackerService = inject(TrackerService);
-  private readonly dpConfig = inject(NgbDatepickerConfig);
-
-  constructor() {
-    this.trackerService.setup();
-    this.applicationConfigService.setEndpointPrefix(SERVER_API_URL);
-    registerLocaleData(locale);
-    this.iconLibrary.addIcons(...fontAwesomeIcons);
-    this.dpConfig.minDate = { year: dayjs().subtract(100, 'year').year(), month: 1, day: 1 };
-  }
-}
+export default class App {}

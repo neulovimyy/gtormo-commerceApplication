@@ -157,6 +157,10 @@ spring:
         jwt:
           authority-prefix: ''
           authorities-claim-name: auth
+  liquibase:
+    enabled: true
+    database-change-log-lock-table: DATABASECHANGELOGLOCK
+    change-log: classpath:config/liquibase/master.xml
   task:
     execution:
       thread-name-prefix: commerce-application-task-

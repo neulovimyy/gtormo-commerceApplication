@@ -23,7 +23,7 @@
             The spring-boot version should match the one managed by https://mvnrepository.com/artifact/tech.jhipster/jhipster-dependencies/${jhipster-dependencies.version}
         -->
         <maven.version>3.2.5</maven.version>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
         <node.version>v24.16.0</node.version>
         <npm.version>11.15.0</npm.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -37,7 +37,7 @@
         <run.addResources>false</run.addResources>
         <spring-boot.version>${project.parent.version}</spring-boot.version>
         <archunit-junit5.version>1.4.2</archunit-junit5.version>
-        <checkstyle.version>13.4.2</checkstyle.version>
+        <checkstyle.version>12.2.0</checkstyle.version>
         <checksum-maven-plugin.version>1.11</checksum-maven-plugin.version>
         <cucumber-bom.version>7.34.3</cucumber-bom.version>
         <frontend-maven-plugin.version>2.0.0</frontend-maven-plugin.version>
@@ -45,9 +45,9 @@
         <hazelcast-spring.version>5.7.0</hazelcast-spring.version>
         <jackson-databind-nullable.version>0.2.10</jackson-databind-nullable.version>
         <jacoco-maven-plugin.version>0.8.14</jacoco-maven-plugin.version>
-        <jhipster-framework.version>9.1.0</jhipster-framework.version>
+        <jhipster-framework.version>8.7.1</jhipster-framework.version>
         <jib-maven-plugin.architecture>amd64</jib-maven-plugin.architecture>
-        <jib-maven-plugin.image>eclipse-temurin:25-jre-noble</jib-maven-plugin.image>
+        <jib-maven-plugin.image>eclipse-temurin:17-jre-noble</jib-maven-plugin.image>
         <jib-maven-plugin.version>3.5.1</jib-maven-plugin.version>
         <lifecycle-mapping.version>1.0.0</lifecycle-mapping.version>
         <liquibase-plugin.password/>
@@ -579,7 +579,7 @@
                             </requireMavenVersion>
                             <requireJavaVersion>
                                 <message>You are running an incompatible version of Java. JHipster supports JDK 21 to 25.</message>
-                                <version>[21,22),[25,26)</version>
+                                <version>[17, 21,22),[25,26)</version>
                             </requireJavaVersion>
                         </rules>
                     </configuration>
